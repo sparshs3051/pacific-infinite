@@ -34,8 +34,8 @@ add_shortcode( 'pit_contact_details', function () {
 		'Company'            => esc_html( get_bloginfo( 'name' ) ),
 		'Business email'     => pit_contact_value( 'email' ),
 		'Business phone'     => pit_contact_value( 'phone' ),
-		'Operating location' => 'India',
-		'Target market'      => 'United States',
+		'Service area'       => 'United States',
+		'Business hours'     => 'Monday-Friday, 8:00 AM-5:00 PM CT',
 		'LinkedIn'           => pit_contact_value( 'linkedin' ),
 	);
 	$out = '<ul class="pit-details">';

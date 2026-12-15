@@ -127,7 +127,7 @@ SERVICES = [
   overview=["We prepare structural steel detailing documentation based on approved design information and project specifications.",
             "Drawings and lists are organized around how your shop fabricates and how your field crew erects, following the standards agreed for each project."],
   scope=["Structural steel shop drawings", "Assembly drawings", "Single-part drawings", "Material lists", "Bolt lists", "Drawing revisions"],
-  caps=["Detailing to client drawing standards and templates", "Piece marking to the agreed convention", "Revision tracking across drawing sets", "Model-based drawing production"],
+  caps=["Detailing to client drawing standards and templates", "US customary units, dimensions and drawing conventions", "AISC, AWS D1.1 and RCSC requirements applied when specified by the project", "Revision tracking across drawing sets", "Model-based drawing production"],
   deliverables=["Shop drawing sets", "Assembly and single-part drawings", "Material and bolt lists", "Revised drawings with revision notes"],
   bullets=["Shop drawings", "Assembly drawings", "Single-part drawings", "Material and bolt lists", "Drawing revisions"],
   software="Tekla Structures and SDS2 are used to build the model, produce drawings and generate material and bolt lists from it.",
@@ -275,13 +275,13 @@ home = "".join([
     cta("Have a Steel Detailing Project in Mind?", f"Let's discuss your project requirements and explore how {NAME} can support your detailing and BIM needs.", "Discuss Your Project"),
 ])
 page("home", "Home", "Home", home, f"Structural Steel Detailing Services USA | {NAME}",
-     "India-based structural steel detailing, 3D modeling, shop and erection drawings and BIM coordination for US steel fabricators.", "Structural Steel Detailing Services USA")
+     "U.S.-focused structural steel detailing, 3D modeling, shop and erection drawings and BIM coordination for American steel fabricators.", "Structural Steel Detailing Services USA")
 
 # ABOUT
 about = "".join([
     hero(f"About {NAME}", "Engineering Precision. Delivering Confidence.", "photo-high-rise-steel-frame.jpg", "Structural steel high-rise frame against the sky"),
-    split([p("Company introduction", "pit-eyebrow"), h(2, "India-based detailing support for the US steel industry"),
-           p(f"{NAME} is an India-based structural steel detailing and BIM services company focused on supporting steel fabricators, contractors, and engineering professionals across the United States."),
+    split([p("Company introduction", "pit-eyebrow"), h(2, "US-focused detailing support for the American steel industry"),
+           p(f"{NAME} is a structural steel detailing and BIM services company focused on supporting steel fabricators, contractors, and engineering professionals across the United States."),
            p("We specialize in structural steel detailing, 3D modeling, shop drawings, erection drawings, connection detailing, and BIM coordination."),
            p("Our approach combines technical knowledge, industry-focused workflows, and advanced detailing software to support the practical requirements of steel fabrication and construction projects.")],
           img("model-structural-frame.svg", "Illustrative 3D structural steel model", "pit-media")),
@@ -301,8 +301,8 @@ about = "".join([
     section("", head("Our Commitment", "We aim to work as an extension of our clients' operations, understanding their project requirements, fabrication standards, schedules, and documentation procedures, and treating project information with care.")),
     cta("Let's Discuss Your Project", "Tell us about your detailing requirements.", "Discuss a Project"),
 ])
-page("about-us", "About Us", "About Us", about, f"Steel Detailing Company in India Serving the US | {NAME}",
-     f"{NAME} is an India-based structural steel detailing and BIM services company supporting US fabricators, contractors and engineers.", "Steel Detailing Company")
+page("about-us", "About Us", "About Us", about, f"Structural Steel Detailing Company Serving the US | {NAME}",
+     f"{NAME} is a structural steel detailing and BIM services company supporting US fabricators, contractors and engineers.", "Steel Detailing Company")
 
 # SERVICES
 rows = []
@@ -369,6 +369,8 @@ page("projects", "Our Projects", "Projects", projects, f"Steel Detailing Project
 quality = "".join([
     hero("Quality Assurance", "Quality Is Built Into Every Detail.", "photo-industrial-steel-frame.jpg", "Industrial structural steel frame under construction"),
     section("", head("Our Quality Workflow", f"At {NAME}, quality is an integral part of our detailing workflow. We follow a structured project review and checking process to support accurate, consistent, and coordinated detailing deliverables."), steps(QUALITY)),
+    section("", head("US Project Standards", "We work from the contract documents and client standards for each project. When specified, our modeling and documentation can account for applicable American standards and conventions, including AISC 360, AWS D1.1, RCSC specifications and IBC provisions."),
+            p("Standards are applied as project requirements, not as engineering certification. Sealed design, connection calculations and code interpretation remain the responsibility of the licensed engineer of record.", "pit-note")),
     section("pit-grey", head("Quality Principles"), cards(3, [
         feature("Work From Approved Information", "Inputs and revisions are confirmed before they are detailed."),
         feature("Check Before Issue", "Deliverables are reviewed before they leave us."),
@@ -394,7 +396,7 @@ careers = "".join([
     section("pit-grey", head("Current Vacancies", "We are not currently listing open positions. You may submit your profile for consideration when relevant opportunities become available.")),
     section("", head("Submit Your Profile"), group("pit-narrow", short("pit_career_form")), anchor="apply"),
 ])
-page("careers", "Careers", "Careers", careers, f"Steel Detailing Careers in India | {NAME}",
+page("careers", "Careers", "Careers", careers, f"Steel Detailing Careers | {NAME}",
      "Submit your profile for Tekla, SDS2, steel modeling and BIM coordination roles.", "Steel Detailing Careers")
 
 # CONTACT
@@ -419,7 +421,7 @@ def legal(title, sections):
     return group("pit-hero pit-hero-plain", group("pit-wrap", short("pit_breadcrumbs"), h(1, title)), tag="section") + section("", group("pit-prose", *body))
 
 page("privacy-policy", "Privacy Policy", "Privacy Policy", legal("Privacy Policy", [
-    ("Who we are", [f"This website is operated by {NAME}, based in India, serving clients in the United States. [Add registered business details and a privacy contact.]"]),
+    ("Who we are", [f"This website is operated by {NAME}, serving clients throughout the United States. [Add registered business details, operating address and a privacy contact.]"]),
     ("Information we collect", ["When you submit an enquiry or job application we collect the details you enter, such as name, company, email, phone number, location, project description and any files you attach.",
                                "The website's server and security tools may record technical information such as IP address, browser type and pages visited."]),
     ("How we use it", ["We use this information to respond to your enquiry or application, to prepare quotations, to protect the website from spam and abuse, and to meet legal obligations. We do not sell personal information."]),
@@ -455,15 +457,16 @@ def form(fields, button):
     return ('<form class="pit-form" onsubmit="this.querySelector(\'.pit-msg\').hidden=false;return false">' + "".join(fields)
             + f'<p class="pit-full"><button class="pit-btn" type="submit">{button}</button></p>'
             + '<p class="pit-msg pit-full" role="status" hidden>Preview only: forms send after the theme is installed in WordPress.</p></form>')
-ENQUIRY = form([FIELD("Full name", 1), FIELD("Company name", 1), FIELD("Business email", 1, "email"), FIELD("Phone number", 0, "tel"), FIELD("State / Country", 1),
+ENQUIRY = form([FIELD("Full name", 1), FIELD("Company name", 1), FIELD("Business email", 1, "email"), FIELD("Phone number", 0, "tel"), FIELD("Project state", 1),
+    FIELD("ZIP code", 0),
     FIELD("Project type", 1, "select", ["Industrial", "Commercial", "Manufacturing", "Warehouse", "Platform / Structure", "Other"]),
     FIELD("Required services", 1, "checks", [s["title"] for s in SERVICES]), FIELD("Software preference", 0, "select", ["Tekla Structures", "SDS2", "Other / To Be Discussed"]),
     FIELD("Expected project start date", 0, "date"), FIELD("Project description", 1, "textarea"), FIELD("Project file (secure)", 0, "file")], "Submit Enquiry")
 CAREER = form([FIELD("Full name", 1), FIELD("Email", 1, "email"), FIELD("Phone", 0, "tel"),
     FIELD("Position of interest", 1, "select", ["Tekla Detailer", "SDS2 Detailer", "Structural Steel Modeler", "BIM Coordinator", "Other"]),
     FIELD("Experience summary", 1, "textarea"), FIELD("Resume", 1, "file"), FIELD("Message", 0, "textarea")], "Submit Profile")
-DETAILS = ('<ul class="pit-details"><li><strong>Company</strong>' + NAME + '</li><li><strong>Business email</strong><em>[To be added]</em></li><li><strong>Business phone</strong><em>[To be added]</em></li>'
-           '<li><strong>Operating location</strong>India</li><li><strong>Target market</strong>United States</li><li><strong>LinkedIn</strong><em>[To be added]</em></li></ul>')
+DETAILS = ('<ul class="pit-details"><li><strong>Company</strong>' + NAME + '</li><li><strong>Business email</strong><em>[To be added]</em></li><li><strong>US business phone</strong><em>+1 (___) ___-____</em></li>'
+           '<li><strong>Service area</strong>United States</li><li><strong>Business hours</strong>Monday-Friday, 8:00 AM-5:00 PM CT</li><li><strong>LinkedIn</strong><em>[To be added]</em></li></ul>')
 EMPTY = ('<div class="pit-empty"><h3>Approved case studies will appear here</h3><p>We publish project work only with client permission. '
          'Contact us to discuss capabilities relevant to your project.</p></div>')
 
@@ -491,10 +494,10 @@ def chrome(current, depth):
               f'<button class="pit-burger" aria-expanded="false" aria-controls="pit-nav" aria-label="Menu"><span></span><span></span><span></span></button>'
               f'<nav id="pit-nav" class="pit-nav" aria-label="Main"><ul>{items}</ul><a class="pit-btn" href="{url("contact-us", depth)}">Request a Quote</a></nav></div></header>')
     li = lambda pairs: "".join(f'<li><a href="{url(s, depth)}">{esc(t)}</a></li>' for t, s in pairs)
-    footer = (f'<footer class="pit-footer"><div class="pit-wrap pit-footer-grid"><div>{brand("logo-mark-light.png")}<p>India-based structural steel detailing and BIM services for steel fabricators, contractors and engineering professionals across the United States.</p></div>'
+    footer = (f'<footer class="pit-footer"><div class="pit-wrap pit-footer-grid"><div>{brand("logo-mark-light.png")}<p>Structural steel detailing and BIM services for steel fabricators, contractors and engineering professionals across the United States.</p></div>'
               f'<div><h2>Quick Links</h2><ul>{li([("About Us","about-us"),("Technology","technology"),("Industries","industries"),("Projects","projects"),("Quality","quality-assurance"),("Careers","careers")])}</ul></div>'
               f'<div><h2>Our Services</h2><ul>{li([(s["title"], s["slug"]) for s in SERVICES])}</ul></div>'
-              f'<div><h2>Contact</h2><ul><li>Email: [To be added]</li><li>Phone: [To be added]</li><li>India, serving the United States</li><li>LinkedIn: [To be added]</li></ul></div></div>'
+              f'<div><h2>Contact</h2><ul><li>Email: [To be added]</li><li>US Phone: +1 (___) ___-____</li><li>Serving the United States</li><li>LinkedIn: [To be added]</li></ul></div></div>'
               f'<div class="pit-wrap pit-legal"><span>© 2026 {NAME}. All rights reserved.</span><span><a href="{url("privacy-policy", depth)}">Privacy Policy</a> <a href="{url("terms-and-conditions", depth)}">Terms &amp; Conditions</a> <a href="{url("terms-and-conditions", depth)}#image-credits">Image Credits</a></span></div></footer>'
               '<button class="pit-top" aria-label="Back to top" hidden>↑</button>')
     return header, footer

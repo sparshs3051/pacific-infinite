@@ -7,7 +7,7 @@ $pit_services = array( 'structural-steel-detailing' => 'Structural Steel Detaili
 	<div class="pit-wrap pit-footer-grid">
 		<div>
 			<?php echo pit_brand( true ); ?>
-			<p>India-based structural steel detailing and BIM services for steel fabricators, contractors and engineering professionals across the United States.</p>
+			<p>Structural steel detailing and BIM services for steel fabricators, contractors and engineering professionals across the United States.</p>
 		</div>
 		<div>
 			<h2>Quick Links</h2>
@@ -27,7 +27,7 @@ $pit_services = array( 'structural-steel-detailing' => 'Structural Steel Detaili
 				<li>Email: <?php echo pit_contact_value( 'email' ); ?></li>
 				<li>Phone: <?php echo pit_contact_value( 'phone' ); ?></li>
 				<?php if ( get_theme_mod( 'pit_address' ) ) : ?><li><?php echo esc_html( get_theme_mod( 'pit_address' ) ); ?></li><?php endif; ?>
-				<li>India, serving the United States</li>
+				<li>Serving the United States</li>
 				<li>LinkedIn: <?php echo pit_contact_value( 'linkedin' ); ?></li>
 			</ul>
 		</div>
